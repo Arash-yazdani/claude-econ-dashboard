@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "state": "default",
-  "generated_at": "2026-12-06T17:05:14-05:00",
+  "generated_at": "2026-12-07T22:49:16-05:00",
   "run_label": "PM",
-  "data_through": "2026-12-06",
+  "data_through": "2026-12-08",
   "regime": "soft_landing",
   "regime_label": "Soft landing",
   "drivers": [
@@ -32,18 +32,18 @@
     ]
   ],
   "briefing": {
-    "headline": "Soft landing intact as growth holds and unemployment tightens to a four-year low.",
+    "headline": "Soft landing intact as cooling inflation meets steady jobs.",
     "quotable_numbers": [
       {
-        "indicator_id": "unemployment",
-        "sentence": "Unemployment fell to 4.0 percent for Nov 2026, giving the Fed room to leave rates where they are."
+        "indicator_id": "core_cpi_yoy",
+        "sentence": "Core CPI at 2.56 percent for Sep 2026 sits near the Fed's target, easing pressure on rates."
       },
       {
-        "indicator_id": "core_cpi_yoy",
-        "sentence": "Core CPI at 2.6 percent for Sep 2026 sits near the Fed's target, letting growth do the talking."
+        "indicator_id": "unemployment",
+        "sentence": "Unemployment fell to 4.0 percent for Nov 2026, holding the labor market firm beneath growth."
       }
     ],
-    "whats_new": null,
+    "whats_new": "Today: 10-Year Treasury lower, from 5.08 percent to 5.01 percent.",
     "regime_change": null
   },
   "fallback_text": null
