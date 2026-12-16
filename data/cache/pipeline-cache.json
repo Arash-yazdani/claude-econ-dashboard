@@ -2,16 +2,16 @@
   "regime_yesterday": "soft_landing",
   "snapshot": {
     "brent_oil": {
-      "last_release_date": "2026-12-09",
-      "observation_date": "2026-12-08",
-      "period_label": "2026-12-08",
-      "value": 101.36
+      "last_release_date": "2026-12-16",
+      "observation_date": "2026-12-15",
+      "period_label": "2026-12-15",
+      "value": 83.33
     },
     "capacity_util": {
-      "last_release_date": "2026-11-24",
-      "observation_date": "2026-10-01",
-      "period_label": "Oct 2026",
-      "value": 76.7608
+      "last_release_date": "2026-12-16",
+      "observation_date": "2026-11-01",
+      "period_label": "Nov 2026",
+      "value": 76.688
     },
     "construction_employment": {
       "last_release_date": "2026-12-04",
@@ -32,22 +32,22 @@
       "value": 3.67701
     },
     "fed_funds": {
-      "last_release_date": "2026-12-14",
-      "observation_date": "2026-12-14",
-      "period_label": "2026-12-14",
+      "last_release_date": "2026-12-16",
+      "observation_date": "2026-12-15",
+      "period_label": "2026-12-15",
       "value": 4.14
     },
     "federal_debt_gdp": {
-      "last_release_date": "2026-12-11",
-      "observation_date": "2026-12-11",
-      "period_label": "Q4 2026",
-      "value": 40808018.2
-    },
-    "gold_spot": {
       "last_release_date": "2026-12-15",
       "observation_date": "2026-12-15",
-      "period_label": "2026-12-15",
-      "value": 3689.860107
+      "period_label": "Q4 2026",
+      "value": 40888775.8
+    },
+    "gold_spot": {
+      "last_release_date": "2026-12-16",
+      "observation_date": "2026-12-16",
+      "period_label": "2026-12-16",
+      "value": 3658.310059
     },
     "housing_starts": {
       "last_release_date": "2026-11-18",
@@ -56,10 +56,10 @@
       "value": 1309.0
     },
     "hy_spread": {
-      "last_release_date": "2026-12-14",
-      "observation_date": "2026-12-11",
-      "period_label": "2026-12-11",
-      "value": 3.8
+      "last_release_date": "2026-12-16",
+      "observation_date": "2026-12-15",
+      "period_label": "2026-12-15",
+      "value": 3.91
     },
     "jobless_claims": {
       "last_release_date": "2026-12-10",
@@ -92,10 +92,10 @@
       "value": 7.23
     },
     "nasdaq": {
-      "last_release_date": "2026-12-14",
-      "observation_date": "2026-12-14",
-      "period_label": "2026-12-14",
-      "value": 23308.75
+      "last_release_date": "2026-12-15",
+      "observation_date": "2026-12-15",
+      "period_label": "2026-12-15",
+      "value": 23106.43
     },
     "payrolls": {
       "last_release_date": "2026-12-04",
@@ -110,28 +110,28 @@
       "value": 2.2902
     },
     "sp500": {
-      "last_release_date": "2026-12-11",
-      "observation_date": "2026-12-11",
-      "period_label": "2026-12-11",
-      "value": 7066.17
+      "last_release_date": "2026-12-15",
+      "observation_date": "2026-12-15",
+      "period_label": "2026-12-15",
+      "value": 6893.46
     },
     "tips_10y_real": {
-      "last_release_date": "2026-12-14",
-      "observation_date": "2026-12-14",
-      "period_label": "2026-12-14",
-      "value": 2.78
+      "last_release_date": "2026-12-16",
+      "observation_date": "2026-12-16",
+      "period_label": "2026-12-16",
+      "value": 2.81
     },
     "treasury_10y": {
-      "last_release_date": "2026-12-14",
-      "observation_date": "2026-12-14",
-      "period_label": "2026-12-14",
-      "value": 4.86
+      "last_release_date": "2026-12-16",
+      "observation_date": "2026-12-16",
+      "period_label": "2026-12-16",
+      "value": 4.9
     },
     "treasury_2y": {
-      "last_release_date": "2026-12-14",
-      "observation_date": "2026-12-14",
-      "period_label": "2026-12-14",
-      "value": 4.72
+      "last_release_date": "2026-12-16",
+      "observation_date": "2026-12-16",
+      "period_label": "2026-12-16",
+      "value": 4.71
     },
     "umich_sentiment": {
       "last_release_date": "2026-11-20",
@@ -152,10 +152,10 @@
       "value": 125.1602
     },
     "vix": {
-      "last_release_date": "2026-12-15",
-      "observation_date": "2026-12-14",
-      "period_label": "2026-12-14",
-      "value": 24.61
+      "last_release_date": "2026-12-16",
+      "observation_date": "2026-12-15",
+      "period_label": "2026-12-15",
+      "value": 25.4
     }
   }
 }
