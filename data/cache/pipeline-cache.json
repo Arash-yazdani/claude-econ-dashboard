@@ -92,10 +92,10 @@
       "value": 7.15
     },
     "nasdaq": {
-      "last_release_date": "2026-12-17",
-      "observation_date": "2026-12-17",
-      "period_label": "2026-12-17",
-      "value": 24420.18
+      "last_release_date": "2026-12-18",
+      "observation_date": "2026-12-18",
+      "period_label": "2026-12-18",
+      "value": 24888.18
     },
     "payrolls": {
       "last_release_date": "2026-12-04",
@@ -153,9 +153,9 @@
     },
     "vix": {
       "last_release_date": "2026-12-18",
-      "observation_date": "2026-12-17",
-      "period_label": "2026-12-17",
-      "value": 20.38
+      "observation_date": "2026-12-18",
+      "period_label": "2026-12-18",
+      "value": 17.39
     }
   }
 }
