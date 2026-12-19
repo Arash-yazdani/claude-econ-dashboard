@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "state": "default",
-  "generated_at": "2026-12-17T19:50:03-05:00",
+  "generated_at": "2026-12-18T19:44:19-05:00",
   "run_label": "PM",
-  "data_through": "2026-12-18",
+  "data_through": "2026-12-19",
   "regime": "soft_landing",
   "regime_label": "Soft landing",
   "drivers": [
@@ -32,18 +32,18 @@
     ]
   ],
   "briefing": {
-    "headline": "Soft landing intact as job gains keep up with inflation that refuses to fully fade.",
+    "headline": "Soft landing intact as job gains accelerate and inflation stays manageable alongside steady growth.",
     "quotable_numbers": [
       {
-        "indicator_id": "core_cpi_yoy",
-        "sentence": "Core CPI at 2.9 percent for Nov 2026 sits above the Fed's target, anchoring borrowing costs."
+        "indicator_id": "unemployment",
+        "sentence": "Unemployment fell to 4.0 percent for Nov 2026, the tightest labor market this year, underpinning household spending."
       },
       {
-        "indicator_id": "unemployment",
-        "sentence": "Unemployment fell to 4.0 percent for Nov 2026, giving workers the wage power to absorb those prices."
+        "indicator_id": "core_cpi_yoy",
+        "sentence": "Core CPI at 2.9 percent for Nov 2026 sits just above the Fed's target, keeping borrowing costs steady."
       }
     ],
-    "whats_new": "Today: 10-Year Treasury firmer, from 4.90 percent to 4.99 percent.",
+    "whats_new": "Today: U-Mich Sentiment firmer, from 48.0 to 51.5.",
     "regime_change": null
   },
   "fallback_text": null

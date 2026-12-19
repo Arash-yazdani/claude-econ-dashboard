@@ -32,22 +32,22 @@
       "value": 3.67701
     },
     "fed_funds": {
-      "last_release_date": "2026-12-17",
-      "observation_date": "2026-12-16",
-      "period_label": "2026-12-16",
+      "last_release_date": "2026-12-18",
+      "observation_date": "2026-12-17",
+      "period_label": "2026-12-17",
       "value": 4.14
     },
     "federal_debt_gdp": {
-      "last_release_date": "2026-12-16",
-      "observation_date": "2026-12-16",
+      "last_release_date": "2026-12-17",
+      "observation_date": "2026-12-17",
       "period_label": "Q4 2026",
-      "value": 40863725.4
+      "value": 40859375.6
     },
     "gold_spot": {
-      "last_release_date": "2026-12-18",
-      "observation_date": "2026-12-18",
-      "period_label": "2026-12-18",
-      "value": 3689.969971
+      "last_release_date": "2026-12-19",
+      "observation_date": "2026-12-19",
+      "period_label": "2026-12-19",
+      "value": 3657.75
     },
     "housing_starts": {
       "last_release_date": "2026-12-17",
@@ -56,10 +56,10 @@
       "value": 1191.0
     },
     "hy_spread": {
-      "last_release_date": "2026-12-17",
-      "observation_date": "2026-12-16",
-      "period_label": "2026-12-16",
-      "value": 3.89
+      "last_release_date": "2026-12-18",
+      "observation_date": "2026-12-17",
+      "period_label": "2026-12-17",
+      "value": 3.71
     },
     "jobless_claims": {
       "last_release_date": "2026-12-17",
@@ -92,10 +92,10 @@
       "value": 7.15
     },
     "nasdaq": {
-      "last_release_date": "2026-12-16",
-      "observation_date": "2026-12-16",
-      "period_label": "2026-12-16",
-      "value": 23448.5
+      "last_release_date": "2026-12-17",
+      "observation_date": "2026-12-17",
+      "period_label": "2026-12-17",
+      "value": 24420.18
     },
     "payrolls": {
       "last_release_date": "2026-12-04",
@@ -110,34 +110,34 @@
       "value": 2.2902
     },
     "sp500": {
-      "last_release_date": "2026-12-16",
-      "observation_date": "2026-12-16",
-      "period_label": "2026-12-16",
-      "value": 6974.08
+      "last_release_date": "2026-12-18",
+      "observation_date": "2026-12-17",
+      "period_label": "2026-12-17",
+      "value": 7196.6
     },
     "tips_10y_real": {
-      "last_release_date": "2026-12-17",
-      "observation_date": "2026-12-17",
-      "period_label": "2026-12-17",
-      "value": 2.86
+      "last_release_date": "2026-12-18",
+      "observation_date": "2026-12-18",
+      "period_label": "2026-12-18",
+      "value": 2.84
     },
     "treasury_10y": {
-      "last_release_date": "2026-12-17",
-      "observation_date": "2026-12-17",
-      "period_label": "2026-12-17",
-      "value": 4.99
+      "last_release_date": "2026-12-18",
+      "observation_date": "2026-12-18",
+      "period_label": "2026-12-18",
+      "value": 4.98
     },
     "treasury_2y": {
-      "last_release_date": "2026-12-17",
-      "observation_date": "2026-12-17",
-      "period_label": "2026-12-17",
+      "last_release_date": "2026-12-18",
+      "observation_date": "2026-12-18",
+      "period_label": "2026-12-18",
       "value": 4.81
     },
     "umich_sentiment": {
-      "last_release_date": "2026-11-20",
-      "observation_date": "2026-10-01",
-      "period_label": "Oct 2026",
-      "value": 48.0
+      "last_release_date": "2026-12-18",
+      "observation_date": "2026-11-01",
+      "period_label": "Nov 2026",
+      "value": 51.5
     },
     "unemployment": {
       "last_release_date": "2026-12-04",
@@ -152,10 +152,10 @@
       "value": 125.1602
     },
     "vix": {
-      "last_release_date": "2026-12-17",
-      "observation_date": "2026-12-16",
-      "period_label": "2026-12-16",
-      "value": 23.77
+      "last_release_date": "2026-12-18",
+      "observation_date": "2026-12-17",
+      "period_label": "2026-12-17",
+      "value": 20.38
     }
   }
 }
