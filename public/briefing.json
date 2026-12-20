@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "state": "default",
-  "generated_at": "2026-12-19T18:56:05-05:00",
-  "run_label": "PM",
-  "data_through": "2026-12-19",
+  "generated_at": "2026-12-20T13:51:47-05:00",
+  "run_label": "AM",
+  "data_through": "2026-12-20",
   "regime": "soft_landing",
   "regime_label": "Soft landing",
   "drivers": [
@@ -32,15 +32,15 @@
     ]
   ],
   "briefing": {
-    "headline": "Soft landing intact as job gains cool inflation that still sits above target.",
+    "headline": "Soft landing intact as job gains slow inflation but keep it above target.",
     "quotable_numbers": [
       {
         "indicator_id": "core_cpi_yoy",
-        "sentence": "Core CPI at 2.9 percent for Nov 2026 stays above the Fed's target, keeping rates anchored high."
+        "sentence": "Core CPI at 2.89 percent for Nov 2026 sits above the Fed's target, supporting higher rates."
       },
       {
         "indicator_id": "unemployment",
-        "sentence": "Unemployment fell to 4.0 percent for Nov 2026, giving the Fed room to ease without stoking demand."
+        "sentence": "Unemployment fell to 4.0 percent for Nov 2026, holding the labor market firm enough to absorb price pressures."
       }
     ],
     "whats_new": null,
