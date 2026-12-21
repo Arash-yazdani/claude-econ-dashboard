@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "state": "default",
-  "generated_at": "2026-12-20T19:31:59-05:00",
+  "generated_at": "2026-12-21T17:14:50-05:00",
   "run_label": "PM",
   "data_through": "2026-12-21",
   "regime": "soft_landing",
@@ -32,18 +32,18 @@
     ]
   ],
   "briefing": {
-    "headline": "Soft landing intact as growth holds and unemployment tightens further.",
+    "headline": "Soft landing intact as job gains and cooling core inflation offset headline price pressures.",
     "quotable_numbers": [
       {
-        "indicator_id": "unemployment",
-        "sentence": "Unemployment fell to 4.0 percent for Nov 2026, giving the Fed room to hold rates steady."
+        "indicator_id": "core_cpi_yoy",
+        "sentence": "Core CPI at 2.9 percent for Nov 2026 sits near the Fed's target, letting policy breathe."
       },
       {
-        "indicator_id": "core_cpi_yoy",
-        "sentence": "Core CPI at 2.9 percent for Nov 2026 sits above the Fed's target but no longer accelerating."
+        "indicator_id": "unemployment",
+        "sentence": "Unemployment fell to 4.0 percent for Nov 2026, keeping consumer income intact and demand steady."
       }
     ],
-    "whats_new": null,
+    "whats_new": "Today: 10-Year Treasury higher, from 4.98 percent to 5.02 percent.",
     "regime_change": null
   },
   "fallback_text": null
