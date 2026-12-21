@@ -39,15 +39,15 @@
     },
     "federal_debt_gdp": {
       "last_release_date": "2026-12-17",
-      "observation_date": "2026-07-01",
-      "period_label": "Q3 2026",
-      "value": 40171825.0
+      "observation_date": "2026-12-17",
+      "period_label": "Q4 2026",
+      "value": 40859375.6
     },
     "gold_spot": {
-      "last_release_date": "2026-12-20",
-      "observation_date": "2026-12-20",
-      "period_label": "2026-12-20",
-      "value": 3657.75
+      "last_release_date": "2026-12-21",
+      "observation_date": "2026-12-21",
+      "period_label": "2026-12-21",
+      "value": 3684.47998
     },
     "housing_starts": {
       "last_release_date": "2026-12-17",
