@@ -44,9 +44,9 @@
       "value": 40833934.5
     },
     "gold_spot": {
-      "last_release_date": "2026-12-25",
-      "observation_date": "2026-12-25",
-      "period_label": "2026-12-25",
+      "last_release_date": "2026-12-26",
+      "observation_date": "2026-12-26",
+      "period_label": "2026-12-26",
       "value": 3636.98999
     },
     "housing_starts": {
@@ -92,10 +92,10 @@
       "value": 7.21
     },
     "nasdaq": {
-      "last_release_date": "2026-12-23",
-      "observation_date": "2026-12-23",
-      "period_label": "2026-12-23",
-      "value": 25028.96
+      "last_release_date": "2026-12-24",
+      "observation_date": "2026-12-24",
+      "period_label": "2026-12-24",
+      "value": 25187.15
     },
     "payrolls": {
       "last_release_date": "2026-12-04",
@@ -153,9 +153,9 @@
     },
     "vix": {
       "last_release_date": "2026-12-24",
-      "observation_date": "2026-12-23",
-      "period_label": "2026-12-23",
-      "value": 15.68
+      "observation_date": "2026-12-24",
+      "period_label": "2026-12-24",
+      "value": 14.82
     }
   }
 }
