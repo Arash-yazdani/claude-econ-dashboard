@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "state": "default",
-  "generated_at": "2026-12-27T20:24:23-05:00",
+  "generated_at": "2026-12-28T18:57:50-05:00",
   "run_label": "PM",
   "data_through": "2026-12-28",
   "regime": "soft_landing",
@@ -32,18 +32,18 @@
     ]
   ],
   "briefing": {
-    "headline": "Soft landing intact as job gains edge out sticky inflation, keeping rates elevated.",
+    "headline": "Soft landing intact as job gains and contained core inflation keep growth steady.",
     "quotable_numbers": [
       {
-        "indicator_id": "core_cpi_yoy",
-        "sentence": "Core CPI at 2.9 percent for Nov 2026 sits above the Fed's target, anchoring interest rates."
+        "indicator_id": "unemployment",
+        "sentence": "Unemployment fell to 4.0 percent in Nov 2026, strengthening household purchasing power."
       },
       {
-        "indicator_id": "unemployment",
-        "sentence": "Unemployment fell to 4.0 percent for Nov 2026, giving the expansion room to extend."
+        "indicator_id": "core_cpi_yoy",
+        "sentence": "Core CPI at 2.9 percent for Nov 2026 sits above the Fed's target but holds growth feasible."
       }
     ],
-    "whats_new": null,
+    "whats_new": "Today: US Dollar index weaker, from 125.88 to 125.37.",
     "regime_change": null
   },
   "fallback_text": null
