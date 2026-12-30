@@ -22830,11 +22830,11 @@
     {
       "id": "gold_spot",
       "display_name": "Gold (spot)",
-      "value": 3522.51001,
+      "value": 3522.22998,
       "unit": "USD",
       "period_label": "2026-12-30",
       "last_release_date": "2026-12-30",
-      "delta": -61.2383,
+      "delta": -61.5183,
       "tier": "market",
       "stale": false,
       "staleness_days": 0,
@@ -22850,9 +22850,9 @@
         3636.730672,
         3598.666601,
         3583.748309,
-        3522.51001
+        3522.22998
       ],
-      "level": 3522.51001,
+      "level": 3522.22998,
       "history": [
         [
           "2017-01-02",
@@ -23732,13 +23732,13 @@
         ],
         [
           "2026-12-30",
-          3522.51001
+          3522.22998
         ]
       ],
       "source_url": "https://gold-api.com",
       "frequency": "daily",
       "long_name": null,
-      "delta_3m": -652.1021
+      "delta_3m": -652.3821
     },
     {
       "id": "yield_curve_2s10s",

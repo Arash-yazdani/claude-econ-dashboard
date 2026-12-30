@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "state": "default",
-  "generated_at": "2026-12-30T18:38:12-05:00",
+  "generated_at": "2026-12-30T18:40:17-05:00",
   "run_label": "PM",
   "data_through": "2026-12-30",
   "regime": "soft_landing",
@@ -32,15 +32,15 @@
     ]
   ],
   "briefing": {
-    "headline": "Soft landing intact as job gains and contained inflation keep growth on track.",
+    "headline": "Soft landing intact as job gains and contained core inflation keep the expansion steady.",
     "quotable_numbers": [
       {
         "indicator_id": "unemployment",
-        "sentence": "Unemployment fell to 4.0 percent in Nov 2026, tightening the labor market and supporting household spending."
+        "sentence": "Unemployment fell to 4.0 percent for Nov 2026, giving workers the security to spend."
       },
       {
         "indicator_id": "core_cpi_yoy",
-        "sentence": "Core CPI at 2.9 percent for Nov 2026 sits above the Fed's target but remains manageable for rates."
+        "sentence": "Core CPI at 2.9 percent for Nov 2026 sits above the Fed's target but remains manageable."
       }
     ],
     "whats_new": "Today: Brent oil cooler, from 93.05 USD to 88.09 USD.",
