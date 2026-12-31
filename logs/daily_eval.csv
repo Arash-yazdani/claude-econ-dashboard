@@ -513,3 +513,4 @@ timestamp,as_of_date,run_label,prompt_version,judge_version,production_model,val
 2026-12-28T01:25:19,2026-12-28,PM,1.5.1,1.0,us.anthropic.claude-haiku-4-5-20251001-v1:0,valid,1.0000,1.0000,1.0000,1.0000,,5,5,5,5,False,ae0bd68b-9add-4b8c-a405-f4381dc3f5eb,1.0,1,1,1,1,0.2000,True,True,,,
 2026-12-29T21:36:41,2026-12-29,PM,1.5.1,1.0,us.anthropic.claude-haiku-4-5-20251001-v1:0,valid,1.0000,1.0000,1.0000,1.0000,,5,5,5,5,False,c834bb22-abe8-488c-a707-df9ef2a8e31f,1.0,1,1,1,1,0.2000,True,True,,,
 2026-12-30T23:41:10,2026-12-30,PM,1.5.1,1.0,us.anthropic.claude-haiku-4-5-20251001-v1:0,valid,1.0000,1.0000,1.0000,1.0000,,5,5,5,5,False,918274ca-4488-48ad-9d0e-fb6b8d6eb213,1.0,1,1,1,1,0.2000,True,True,,,
+2026-12-31T21:32:40,2026-12-31,PM,1.5.1,1.0,us.anthropic.claude-haiku-4-5-20251001-v1:0,valid,1.0000,1.0000,1.0000,1.0000,,5,5,5,5,False,8125f36a-653e-43ec-a6cf-a73d47d19300,1.0,5,5,5,5,1.0000,False,False,,,
