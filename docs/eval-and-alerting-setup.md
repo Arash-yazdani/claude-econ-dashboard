@@ -31,14 +31,20 @@ healthchecks.io form would silently shift these hours and desync the checks from
 |---|---|---|---|---|
 | `Daily Macro Brief` | `daily-macro-brief` | cron `25 13,21 * * *` | 5h | `HEALTHCHECKS_URL` |
 | `Cron Worker` | `cron-worker` | **Simple**, period 1 day | 6h | Wrangler secret `HEALTHCHECKS_URL` |
-| `Publish Quality` | `publish-quality` | cron `25 13,21 * * *` | 5h | `HEALTHCHECKS_URL_QUALITY` |
-| `Data Sources` | `data-sources` | cron `25 13,21 * * *` | 5h | `HEALTHCHECKS_URL_SOURCES` |
-| `Judge Daily` | `judge-daily` | cron `25 13,21 * * *` | 5h | `HEALTHCHECKS_URL_JUDGE` |
+| `Publish Quality` | `publish-quality` | **Simple**, period 18 hours | 2h | `HEALTHCHECKS_URL_QUALITY` |
+| `Data Sources` | `data-sources` | **Simple**, period 18 hours | 2h | `HEALTHCHECKS_URL_SOURCES` |
+| `Judge Daily` | `judge-daily` | **Simple**, period 1 day | 2h | `HEALTHCHECKS_URL_JUDGE` |
 | `Weekly Regression` | `weekly-regression` | cron `0 12 * * 1` | 24h | `HEALTHCHECKS_URL_REGRESSION` |
 
-> **Cron mode, not period mode**, and a wide grace — GitHub's scheduler habitually fires
-> 1–2h late, and a period-mode check would page on every normal delay. This is the config the
-> monitoring runbook already specifies, justified by the 2026-06-22 dropped-session incident.
+> **On 2026-12-31 `Publish Quality`, `Data Sources` and `Judge Daily` were still on cron
+> `0 14,18 * * *` with 6h grace**, read from their alert emails. That setting goes DOWN at 00:00 UTC
+> when the PM card lands later than that, which it did on 18 of the 60 days from 2026-11-01 to
+> 2026-12-30. The rows above are the settings to use.
+
+> **`Daily Macro Brief` uses cron mode, not period mode**, and a wide grace — GitHub's scheduler
+> habitually fires 1–2h late, and a period-mode check would page on every normal delay. This is the
+> config the monitoring runbook already specifies, justified by the 2026-06-22 dropped-session
+> incident.
 
 > **The slot must sit BEFORE the earliest possible ping — this is the whole trick.**
 > healthchecks.io cron mode re-arms on every ping: it sets the next deadline to the first slot
@@ -46,32 +52,38 @@ healthchecks.io form would silently shift these hours and desync the checks from
 > satisfy that slot — it arms it, and the session, having already published, never pings again.
 > The check then goes DOWN *because the pipeline was punctual*.
 >
-> That is not hypothetical. The original spec was `15 14,21 * * *` / 4h. The AM run publishes at
-> ~13:46 UTC (the Worker dispatches at 13:45), i.e. **29 minutes early**, so every on-time day armed
+> That is not hypothetical. The original spec was `15 14,21 * * *` / 4h. The AM run then published at
+> ~13:46 UTC (the Worker dispatched at 13:45), i.e. **29 minutes early**, so every on-time day armed
 > a 14:15 slot and paged at 18:15 UTC. `Publish Quality` and `Data Sources` fired exactly that way
 > on **2026-07-29** — both emails read `Last Ping Type: Success`, which is the signature of this bug.
 >
-> `25 13,21 * * *` puts both slots ahead of the earliest ping the system can produce (Worker 13:45
-> → publish ~13:46; Worker 21:30 → publish ~21:32), so a ping always *closes* the current slot and
-> arms the next one. It holds in EST too, when the primaries shift to 14:45 / 22:30 UTC — those land
-> inside the 5h grace (deadlines 18:25 / 02:25 UTC) rather than before the following slot.
+> `25 13,21 * * *` fits both sessions here. AM: the Worker dispatches at 15:45 UTC all year (publish
+> ~15:47), after the 13:25 slot and before its 18:25 deadline. PM: the Worker has no PM cron, so the
+> card comes from the GitHub crons at 16:30 ET or later (21:30 UTC in EST, 20:30 UTC in EDT), with a
+> 02:25 UTC deadline. In EDT a PM card can land before the 21:25 slot; a later GitHub firing then
+> closes it, because the de-dupe path pings this check too.
 >
 > **Never widen the grace to silence this class of alert.** Grace absorbs *lateness*; this failure is
 > caused by *earliness*, and no grace value fixes it — the deadline it extends belongs to a slot the
 > run already passed.
 
 > **Why the quality/sources/judge checks carry a schedule too.** They could be "on demand"
-> (ping-only) checks, but giving them the same cron as the briefing means they also catch
-> *"this step silently stopped running"* — not just "it ran and reported a problem". That is
-> exactly the failure that let the weekly regression go five weeks unnoticed.
+> (ping-only) checks, but a schedule means they also catch *"this step silently stopped running"* —
+> not just "it ran and reported a problem". That is exactly the failure that let the weekly
+> regression go five weeks unnoticed.
 >
-> Note they are strictly *more* exposed to the earliness bug than `Daily Macro Brief` is:
-> `report_run_health` pings them **only on a real publish**, once per session, whereas the de-dupe
-> path (`run_daily.py:64`) pings `HEALTHCHECKS_URL` on *every* in-window firing. Those extra buffer
-> pings land after 14:15 and were masking the mis-specified slot on the main check — so on
-> 2026-07-29 the two per-publish checks paged and the briefing check did not. Do not read that
-> asymmetry as "the briefing check is configured correctly"; it was one dropped buffer firing away
-> from the same false DOWN.
+> **Why they use period mode.** They get at most one ping per card. `report_run_health` pings the
+> first two **only on a real publish**, whereas the de-dupe path in `run_daily.py` pings
+> `HEALTHCHECKS_URL` on *every* in-window firing. With no buffer pings to close a slot, cron mode
+> pages on an early card (2026-07-29) and on a late one (the 18 days above). The longest on-time gap
+> is from a PM card at 16:30 ET to the next AM card: 19h16m in EDT and 18h16m in EST, inside
+> 18h + 2h.
+>
+> **Why `Judge Daily` gets a full day.** The eval scores each UTC date and label once
+> (`run_daily_eval.already_scored`). When one PM card lands after 00:00 UTC and the next lands before
+> the following midnight, both carry the same UTC date, so the second is not scored and sends no
+> ping. That was 7 PM cards from 2026-11-02 to 2026-12-28. The next judge ping is then the AM one,
+> 24h after the last.
 
 > **AM/PM note:** `run_daily.py` pings a single `HEALTHCHECKS_URL`, so one check with cron
 > `25 13,21 * * *` covers both sessions. Use two separate checks only if you want to know
@@ -94,13 +106,10 @@ healthchecks.io form would silently shift these hours and desync the checks from
 > provable quality failure **outranks** incomplete coverage, so a real regression can never hide
 > behind a rate limit (`judge.summarize`, `tests/test_judge.py`).
 
-> **Why `Cron Worker` is the one Simple-mode check.** The Worker's own crons are
-> `45 13 * * *`, `45 14 * * *`, `30 21 * * *`, `30 22 * * *` — four fires a day at irregular
-> minutes that no single cron expression matches cleanly. All this check needs to answer is
-> *"is the Worker alive at all"*, and any one of the four pings proves that. A 1-day period
-> with 6h grace does it without pretending to mirror four fire times. A partial failure (AM
-> dispatches die, PM still works) is already caught by the briefing's own dead-man switch,
-> which sees the missing publish.
+> **Why `Cron Worker` has a 1-day period.** The Worker has one cron, `45 15 * * *`, so it pings
+> once a day. All this check needs to answer is *"is the Worker alive at all"*. It does not say the
+> card published: from 2026-11-01 the Worker dispatched every day and every one of those AM runs
+> skipped. The briefing's own dead-man switch catches that.
 
 ### Set the secrets
 ```bash
@@ -245,7 +254,7 @@ tempo, one synthesized read he can lead with, zero ongoing cost, and stays in it
    regression, only a measurement gap. **Still open until a complete run.** Do not re-run it late in
    the day: that attempt drained an RPD budget already spent by ~9 briefings + their evals. The
    Monday 12:00 UTC slot exists precisely for this (04:00 PDT — after Gemini's midnight-PT reset,
-   before the 13:45 UTC AM briefing).
+   before the 15:45 UTC AM briefing).
 2. ~~**The ship gate exists in four non-identical forms.**~~ **RESOLVED 2026-08-04 — two tiers,
    canonical in `docs/eval/regression-cases-v1.0.md` §Usage & gate.** Two of the four "forms"
    collapsed on inspection: "≥11/12 on Gemini" and "no criterion <3 on >10% of items" are the same

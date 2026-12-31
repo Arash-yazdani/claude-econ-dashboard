@@ -81,8 +81,9 @@ This is the exact failure that bit us **2026-06-22**: GitHub silently dropped th
 read with no alert. A cron-mode check would have emailed by ~18:15 UTC.
 
 1. Create a check (e.g. `macro-daily-briefing`); set **Schedule = Cron**:
-   - **Cron expression:** `25 13,21 * * *` — the slots sit **before** the earliest ping either
-     session can produce (Worker dispatches 13:45 → publish ~13:46; 21:30 → ~21:32).
+   - **Cron expression:** `25 13,21 * * *` — each slot sits **before** the session's normal ping.
+     AM: the Worker dispatches at 15:45 UTC all year → publish ~15:47. PM: no Worker cron; the card
+     comes from the GitHub crons, at 16:30 ET or later (21:30 UTC in EST, 20:30 UTC in EDT).
      **This ordering is mandatory, not cosmetic.** Cron mode re-arms on every ping: the next
      deadline becomes the first slot *strictly after* the ping received. A ping that arrives
      before its own slot therefore **arms** that slot instead of closing it, and the session —
@@ -90,7 +91,10 @@ read with no alert. A cron-mode check would have emailed by ~18:15 UTC.
      The original `15 14,21 * * *` did exactly this: the 13:46 AM publish armed 14:15, and
      `Publish Quality` + `Data Sources` paged at 18:15 UTC on **2026-07-29** with
      `Last Ping Type: Success`. Any future edit must keep every slot earlier than the earliest
-     possible ping, in **both** EDT and EST (EST primaries are 14:45 / 22:30 UTC).
+     possible ping, in **both** EDT and EST. One gap is left: in EDT a PM card can land between
+     20:30 and 21:25 UTC. A later GitHub firing then closes that slot, because the de-dupe path
+     pings this check too (it did on all 22 such days in a replay of the firings from 2026-10-23
+     to 2026-12-30).
    - **Timezone:** UTC
    - **Grace time:** **5 hours** — absorbs GitHub's habitual ~1–2.5h scheduled-cron delay.
      Grace only ever covers *lateness*. If a check pages while the run was **early**, widening the

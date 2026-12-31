@@ -7,9 +7,9 @@ the GitHub API. The repo's native `schedule:` crons stay as a fallback; `run_dai
 `already_published` de-dupe (the Worker dispatches with `force:false`) guarantees no double-publish.
 
 ## How it works
-- Cron triggers (UTC, in `wrangler.toml`) fire the EDT+EST pair per session: AM `14:15`/`15:15`,
-  PM `21:30`/`22:30` — same as the GitHub workflow.
-- `worker.js` maps the cron hour to the run label (14/15 → `AM`, 21/22 → `PM`) and POSTs a
+- One cron trigger (UTC, in `wrangler.toml`): `45 15 * * *`, the AM run, at 10:45 EST / 11:45 EDT.
+  The PM run comes from the GitHub workflow's own `schedule:`.
+- `worker.js` maps the cron hour to the run label (before 18 → `AM`, else `PM`) and POSTs a
   `workflow_dispatch` with `inputs: { run_label, force: "false" }`.
 - `force:false` → `run_daily.py` runs **without** `--force`, so it respects the de-dupe. Whichever
   trigger (this Worker or the GH schedule) reaches a session first publishes; the other self-skips.

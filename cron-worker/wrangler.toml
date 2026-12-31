@@ -10,18 +10,17 @@ name = "claude-econ-briefing-cron"
 main = "src/worker.js"
 compatibility_date = "2024-11-01"
 
-# Times are UTC. Fire the EDT+EST pair per session (10:45 ET AM, 17:30 ET PM, year-round), like the
-# GitHub workflow. run_daily's ET window + de-dupe mean only the post-ingest one of each AM pair
-# publishes: 14:45 UTC = 10:45 EDT (summer) but 09:45 EST (winter -> below the 10:30 floor,
-# self-skips); 15:45 UTC = 10:45 EST (winter). PM: 21:30 = 17:30 EDT, 22:30 = 17:30 EST.
+# Times are UTC and ignore DST. One cron, AM only: 15:45 UTC = 10:45 EST (winter) / 11:45 EDT (summer),
+# both inside run_daily's AM window (10:30-13:59 ET). The old value, 14:45 UTC, is 09:45 EST: below the
+# 10:30 floor, so from 2026-11-01 every firing skipped with no ping (0 AM cards in November, 5 in
+# December, all from late GitHub crons). PM has no Worker cron; it runs on the GitHub schedule.
 #
 # AM moved 09:45 -> 10:45 ET on 2026-08-12. This Worker is the PRIMARY scheduler, so the GitHub
 # workflow's own `schedule:` change is inert until this file is redeployed (`wrangler deploy`):
 # the Worker would keep dispatching at 09:45 ET, publish pre-ingest, and the corrected 10:45 run
 # would de-dupe against it. Reason for the move: FRED ingests the 08:30 ET BLS releases ~10:10 ET.
-# DISABLED in claude-econ-dashboard until secrets are wired (README). Restore to enable:
 [triggers]
-crons = ["45 14 * * *"]  # ponytail: free plan allows 5 crons per account and the original macro Worker holds 4; PM and EST runs come from the GitHub schedule fallback
+crons = ["45 15 * * *"]  # ponytail: free plan allows 5 crons per account and the original macro Worker holds 4, so PM runs come from the GitHub schedule
 
 [vars]
 GITHUB_OWNER = "Arash-yazdani"
