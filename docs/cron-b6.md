@@ -45,12 +45,21 @@ last-good preserved) or an unexpected crash (re-raised after the alert + audit r
 
 GitHub `schedule` cron is **UTC-only and best-effort** — it routinely fires **1–2 hours late**
 and sometimes drops a firing entirely (it dropped the whole AM session on 2026-06-22). So the
-schedule is belt-and-braces: the **Cloudflare Worker (`cron-worker/`) dispatches on four
-reliable UTC crons as the PRIMARY trigger** (with `force:"false"` so the de-dupe applies), and
-the workflow registers **six** UTC crons of its own as the free fallback — the EDT/EST pair per
-session plus a buffer. Any number may fire; `resolve_run_label` + `already_published` guarantee
-**exactly one publish per ET day per AM/PM session**, with no manual clock edits at DST
-boundaries. Targets: **10:45 ET (AM)** and **17:30 ET (PM)**.
+schedule is belt-and-braces: the **Cloudflare Worker (`cron-worker/`) dispatches the AM run on one
+reliable UTC cron, `45 15 * * *`** (10:45 EST / 11:45 EDT, with `force:"false"` so the de-dupe
+applies), and the workflow registers **six** UTC crons of its own: the EDT/EST pair per session
+plus a buffer. Those six are the fallback for AM and the only trigger for PM, because Cloudflare's
+free plan allows 5 crons per account and the original macro Worker holds 4. Any number may fire;
+`resolve_run_label` + `already_published` guarantee **at most one publish per ET day per AM/PM
+session**, with no manual clock edits at DST boundaries. Targets: **10:45 ET (AM)**, 11:45 ET in
+summer, and **17:30 ET (PM)**.
+
+> **The Worker's cron must land in the AM window in both EST and EDT.** The old `45 14 * * *` was
+> 10:45 EDT but 09:45 EST, below the 10:30 floor. From 2026-11-01 to 2026-12-31 all 61 Worker
+> dispatches skipped, and the only 5 AM cards came from late GitHub crons. `tests/test_daily.py`
+> checks both seasons.
+
+The workflow's six crons:
 
 | UTC cron | Fires at ET | Run | Active season |
 |---|---|---|---|

@@ -27,7 +27,7 @@ async function ping(env, state = "success", detail = "") {
 
 export default {
   async scheduled(event, env, ctx) {
-    // event.cron is the UTC cron string that fired, e.g. "45 13 * * *". Hour 13/14 = AM, 21/22 = PM.
+    // event.cron is the UTC cron string that fired, e.g. "45 15 * * *". Before 18:00 UTC = AM, else PM.
     // (run_daily re-derives AM/PM from the ET window for non-forced runs, so this label is a hint.)
     const hour = parseInt((event.cron || "").split(" ")[1], 10);
     const runLabel = Number.isFinite(hour) && hour < 18 ? "AM" : "PM";

@@ -143,10 +143,11 @@ will not catch a bare "buy"/"sell" or a ticker.
 
 ### The schedule, and the one footgun
 
-The **Cloudflare Worker in `cron-worker/` is the primary scheduler**, not GitHub. It fires four UTC
-crons and `workflow_dispatch`es the workflow with `force:"false"`. GitHub's own `schedule:` block
-(six crons) is the fallback, kept because it costs nothing; GitHub cron is best-effort and dropped
-an entire AM session on 2026-06-22.
+The **Cloudflare Worker in `cron-worker/` is the primary scheduler**, not GitHub. In this repo it
+fires one UTC cron, `45 15 * * *` (AM only; the original's Worker has four), and
+`workflow_dispatch`es the workflow with `force:"false"`. GitHub's own `schedule:` block (six crons)
+is the AM fallback and the only PM trigger; GitHub cron is best-effort and dropped an entire AM
+session on 2026-06-22.
 
 > **Editing `.github/workflows/daily-briefing.yml`'s schedule alone is inert.** The Worker keeps
 > dispatching on its own crons until `cron-worker/wrangler.toml` is edited *and redeployed* with
@@ -417,8 +418,7 @@ block now records the revert).
 **Superseded but harmless if you know:**
 
 - `docs/eval-and-alerting-setup.md`: two of its three "Open items" are closed (v1.4.2 is certified;
-  `prompt_history.csv` exists); the Worker cron times and the earliness arithmetic predate the
-  2026-08-12 move.
+  `prompt_history.csv` exists).
 - `docs/launch-readiness-checklist.md`: prompt v1.3.1, classifier v1.1, "7-indicator mapping",
   Sentry. All superseded.
 - `docs/v2-indicator-expansion.md`: still framed as a proposal for 19 indicators; shipped as 26, and

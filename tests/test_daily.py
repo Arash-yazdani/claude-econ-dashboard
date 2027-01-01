@@ -8,7 +8,8 @@ deterministic. The live FRED/LLM run on a real device is B9, not B6.
 from __future__ import annotations
 
 import json
-from datetime import date, datetime
+import tomllib
+from datetime import date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -112,6 +113,20 @@ def _reading(id_, value, obs_date, period_label):
 def test_resolve_run_label(hour, minute, expected):
     now = datetime(2026, 6, 17, hour, minute, tzinfo=ET)
     assert resolve_run_label(now) == expected
+
+
+@pytest.mark.parametrize("month", [1, 7], ids=["EST", "EDT"])
+def test_worker_cron_fires_inside_the_am_window(month):
+    # The Worker's cron sat at 14:45 UTC, which is 09:45 EST: from 2026-11-01 every firing skipped
+    # and the AM card went missing. UTC crons ignore DST, so check both halves of the year.
+    toml = tomllib.loads((ROOT / "cron-worker" / "wrangler.toml").read_text(encoding="utf-8"))
+    labels = set()
+    for cron in toml["triggers"]["crons"]:
+        minute, hours = cron.split()[:2]
+        for hour in hours.split(","):
+            fired = datetime(2027, month, 15, int(hour), int(minute), tzinfo=timezone.utc)
+            labels.add(resolve_run_label(fired.astimezone(ET)))
+    assert "AM" in labels
 
 
 # --- already_published (idempotent de-dupe so a session publishes exactly once) ------------
